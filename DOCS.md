@@ -39,7 +39,8 @@ UPLOAD_DIR=./uploads
 ```bash
 cd backend
 npm install
-psql -U postgres -f database/schema.sql
+createdb -U postgres barberry_service
+psql -U postgres -d barberry_service -f database/schema.sql
 npm run dev
 ```
 

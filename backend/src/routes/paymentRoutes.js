@@ -10,7 +10,7 @@ const router = express.Router();
 
 // Protected routes
 router.post('/', authMiddleware, createPayment);
-router.get('/order/:orderId', getOrderPayments);
+router.get('/order/:orderId', authMiddleware, getOrderPayments);
 router.put('/:paymentId/complete', authMiddleware, completePayment);
 
 module.exports = router;
