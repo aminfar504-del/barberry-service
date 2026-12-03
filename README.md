@@ -93,7 +93,7 @@ cp .env.example .env
 # DB_HOST=localhost
 # DB_NAME=barberry_service
 # DB_USER=postgres
-# JWT_SECRET=your_secret_key
+# JWT_SECRET=<حداقل ۳۲ کاراکتر>
 
 # ایجاد دیتابیس و جداول
 createdb -U postgres barberry_service
@@ -102,7 +102,7 @@ psql -U postgres -d barberry_service -f database/schema.sql
 # اجرای سرور
 npm run dev
 
-# تست اسکیما (بدون نیاز به PostgreSQL نصب‌شده)
+# اجرای تست‌ها (بدون نیاز به PostgreSQL نصب‌شده)
 npm test
 ```
 

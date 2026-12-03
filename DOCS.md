@@ -23,7 +23,7 @@ DB_NAME=barberry_service
 DB_USER=postgres
 DB_PASSWORD=your_password
 
-# JWT
+# JWT (at least 32 characters, the server refuses to start otherwise)
 JWT_SECRET=your_very_secure_secret_key_here_minimum_32_chars
 JWT_EXPIRE=7d
 
@@ -39,6 +39,7 @@ UPLOAD_DIR=./uploads
 ```bash
 cd backend
 npm install
+cp .env.example .env
 createdb -U postgres barberry_service
 psql -U postgres -d barberry_service -f database/schema.sql
 npm run dev
@@ -365,6 +366,7 @@ services:
       POSTGRES_PASSWORD: password
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
   
   backend:
     build: ./backend
@@ -372,6 +374,9 @@ services:
       - "5000:5000"
     environment:
       DATABASE_URL: postgresql://user:password@db:5432/barberry_service
+      # placeholder note: the user in DATABASE_URL must match the db service's
+      # POSTGRES_USER (default "postgres"), and the backend also needs JWT_SECRET
+      # (32+ chars) set here or in an env_file
     depends_on:
       - db
 
