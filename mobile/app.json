@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Barberry Service",
+    "slug": "barberry-service",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true },
+    "android": {},
+    "extra": {}
+  }
+}

@@ -42,11 +42,11 @@ barberry-service/
 │   └── package.json
 │
 ├── mobile/               # React Native Mobile App
-│   ├── src/
-│   │   ├── screens/      # صفحات اپلیکیشن
-│   │   ├── services/     # سرویس API
-│   │   ├── App.js        # Navigation
-│   │   └── index.js
+│   ├── screens/          # صفحات اپلیکیشن
+│   ├── services/         # سرویس API
+│   ├── context/          # وضعیت ورود
+│   ├── App.js            # Navigation
+│   ├── index.js
 │   ├── app.json          # تنظیمات Expo
 │   └── package.json
 │
@@ -127,6 +127,10 @@ npm start
 ```bash
 cd mobile
 npm install
+
+# آدرس API برای گوشی/شبیه‌ساز (اختیاری)
+cp .env.example .env
+# EXPO_PUBLIC_API_URL=http://10.0.2.2:5000/api   (شبیه‌ساز اندروید)
 
 # اجرای روی Android
 npm run android
