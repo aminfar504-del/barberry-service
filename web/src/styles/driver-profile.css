@@ -1,0 +1,19 @@
+.driver-profile-container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.vehicles-section { margin-top: 16px; }
+.btn-add-vehicle { margin-bottom: 16px; }
+.vehicle-form {
+  background: var(--card, #fff);
+  border: 1px solid var(--border, #d9dde3);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.vehicle-form .form-group { margin-bottom: 0; }
+.vehicles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.vehicle-card { background: var(--card, #fff); border: 1px solid var(--border, #d9dde3); border-radius: 10px; padding: 14px; }
+.vehicle-card h3 { margin-top: 0; }
+.vehicle-card p { margin: 4px 0; }

@@ -1,0 +1,42 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --primary: #1d4ed8;
+  --danger: #b91c1c;
+  --border: #d9dde3;
+  font-family: Tahoma, Vazirmatn, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.App { min-height: 100vh; }
+.page { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.topbar nav { display: flex; gap: 12px; align-items: center; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.15rem; margin-top: 28px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+.auth-form { width: 100%; max-width: 380px; }
+.grid-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; align-items: end; }
+.form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.grid-form .form-group { margin-bottom: 0; }
+input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+button { padding: 8px 14px; border: none; border-radius: 6px; background: var(--primary); color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+.btn-secondary { background: #e5e7eb; color: var(--text); }
+.btn-danger { background: var(--danger); }
+.muted { color: var(--muted); }
+.order-card p { margin: 4px 0; }
+.order-head { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.badge { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: #e5e7eb; }
+.status-pending { background: #fef3c7; }
+.status-accepted { background: #dbeafe; }
+.status-in_transit { background: #e0e7ff; }
+.status-delivered { background: #dcfce7; }
+.status-cancelled { background: #fee2e2; }

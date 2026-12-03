@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { driversAPI, paymentsAPI } from '../services/api';
+import { Link } from 'react-router-dom';
+import { driversAPI, documentsAPI, errorMessage, VEHICLE_LABELS } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
 import '../styles/driver-profile.css';
 
@@ -18,7 +20,9 @@ function DriverProfile() {
   const [loading, setLoading] = useState(false);
   const [licenseImage, setLicenseImage] = useState(null);
   const [certificateImage, setCertificateImage] = useState(null);
-  const user = JSON.parse(localStorage.getItem('user'));
+  // Changing the key remounts the form, which clears the (uncontrolled) file inputs
+  const [formKey, setFormKey] = useState(0);
+  const { user } = useAuth();
 
   useEffect(() => {
     fetchVehicles();
@@ -29,7 +33,7 @@ function DriverProfile() {
       const response = await driversAPI.getVehicles();
       setVehicles(response.data);
     } catch (error) {
-      toast.error('خطا در بارگیری خودروها');
+      toast.error(errorMessage(error, 'خطا در بارگیری خودروها'));
     }
   };
 
@@ -52,6 +56,25 @@ function DriverProfile() {
 
     try {
       await driversAPI.registerVehicle(formData);
+
+      // The selected images used to be dropped; send each one as a driver document
+      const uploads = [
+        { file: licenseImage, type: 'license', number: formData.license_number, expiry: formData.license_expiry },
+        { file: certificateImage, type: 'certificate', number: formData.plate_number, expiry: formData.certificate_expiry },
+      ].filter((u) => u.file);
+      for (const u of uploads) {
+        const body = new FormData();
+        body.append('document_type', u.type);
+        if (u.number) body.append('document_number', u.number);
+        if (u.expiry) body.append('expiry_date', u.expiry);
+        body.append('document', u.file);
+        try {
+          await documentsAPI.upload(body);
+        } catch (uploadError) {
+          toast.error(errorMessage(uploadError, 'خطا در بارگذاری تصویر مدرک'));
+        }
+      }
+
       toast.success('خودرو ثبت شد');
       setFormData({
         vehicle_type: 'nissan',
@@ -64,10 +87,11 @@ function DriverProfile() {
       });
       setLicenseImage(null);
       setCertificateImage(null);
+      setFormKey((k) => k + 1);
       setShowForm(false);
       fetchVehicles();
     } catch (error) {
-      toast.error(error.response?.data?.error || 'خطا در ثبت خودرو');
+      toast.error(errorMessage(error, 'خطا در ثبت خودرو'));
     } finally {
       setLoading(false);
     }
@@ -76,6 +100,7 @@ function DriverProfile() {
   return (
     <div className="driver-profile-container">
       <h1>پروفایل راننده - {user?.name}</h1>
+      <Link to="/dashboard">بازگشت به سفارشات</Link>
 
       <div className="vehicles-section">
         <h2>خودروهای من</h2>
@@ -87,7 +112,7 @@ function DriverProfile() {
         </button>
 
         {showForm && (
-          <form className="vehicle-form" onSubmit={handleSubmit}>
+          <form key={formKey} className="vehicle-form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label>نوع خودرو</label>
               <select name="vehicle_type" value={formData.vehicle_type} onChange={handleChange}>
@@ -199,11 +224,11 @@ function DriverProfile() {
           <div className="vehicles-grid">
             {vehicles.map((vehicle) => (
               <div key={vehicle.id} className="vehicle-card">
-                <h3>{vehicle.vehicle_type}</h3>
+                <h3>{VEHICLE_LABELS[vehicle.vehicle_type] || vehicle.vehicle_type}</h3>
                 <p><strong>پلاک:</strong> {vehicle.plate_number}</p>
                 <p><strong>پلاک دولتی:</strong> {vehicle.license_plate}</p>
                 <p><strong>شماره گواهی:</strong> {vehicle.license_number}</p>
-                <p><strong>ظرفیت:</strong> {vehicle.capacity_kg} کیلوگرم</p>
+                <p><strong>ظرفیت:</strong> {Number(vehicle.capacity_kg)} کیلوگرم</p>
                 <p><strong>وضعیت:</strong> {vehicle.is_available ? 'دستیاب' : 'درحال استفاده'}</p>
                 <p><strong>تایید:</strong> {vehicle.is_verified ? '✅ تایید شده' : '❌ در انتظار تایید'}</p>
               </div>

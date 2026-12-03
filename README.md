@@ -38,7 +38,7 @@ barberry-service/
 │   │   ├── services/     # سرویس API
 │   │   ├── styles/       # استایل‌های CSS
 │   │   ├── App.jsx       # کامپوننت اصلی
-│   │   └── index.js      # نقطه ورود React
+│   │   └── main.jsx      # نقطه ورود React (Vite)
 │   └── package.json
 │
 ├── mobile/               # React Native Mobile App
@@ -114,8 +114,9 @@ npm test
 cd web
 npm install
 
-# ایجاد فایل .env
-REACT_APP_API_URL=http://localhost:5000/api
+# ایجاد فایل .env (اختیاری)
+cp .env.example .env
+# VITE_API_URL=http://localhost:5000/api
 
 npm start
 ```
